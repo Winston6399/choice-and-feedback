@@ -1,0 +1,10 @@
+{
+  "markets": 1642,
+  "max_moves": 7,
+  "price_vectors": 2300,
+  "prices_checked": 4600,
+  "conditional_traces": 794,
+  "single_infeasible_only": 11,
+  "strict_cost_gain": 31,
+  "large_path_moves": 39999
+}

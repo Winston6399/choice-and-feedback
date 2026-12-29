@@ -1,0 +1,15 @@
+{
+  "exact_examples": 15,
+  "example_subplans": 480,
+  "example_optimizer_checks": 210,
+  "random_menus": 300,
+  "enumerated_assignments": 4993,
+  "individual_cut_controls": 98,
+  "random_optimizer_checks": 2100,
+  "random_plans": 1200,
+  "random_W": 681,
+  "random_A": 626,
+  "random_P": 625,
+  "chain_checks": 50,
+  "larger_peeling_checks": 800
+}

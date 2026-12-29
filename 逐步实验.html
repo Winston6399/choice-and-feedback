@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一条建议，什么时候发？ · 自愿登记实验</title>
+<style>
+:root{--ink:#173641;--dim:#526774;--teal:#00675f;--weak:#e8f3ef;--strong:#004f4e;--rust:#a2391a;--pale:#fff1e1;--line:#cbdbd7;--paper:#fffefb;--text:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:#eaf0ed;font-family:var(--text);font-size:15px;line-height:1.6;color:var(--ink);font-variant-numeric:tabular-nums}
+body{margin:0}
+main{width:min(calc(100% - 32px),1080px);margin:24px auto 36px}
+a{color:var(--teal);text-underline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(26px,4vw,43px);letter-spacing:-.04em;line-height:1.27;margin-bottom:10px}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.45}
+header{border-top:4px solid var(--teal);padding:13px 0 21px}
+.navi{font-weight:bold;display:flex;align-items:center;justify-content:space-between;margin:0 0 30px;color:var(--teal);font-size:13px}
+header p{color:var(--dim);font-size:16px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--teal)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:9px 14px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--strong);border-color:var(--strong)}
+:focus-visible{outline:3px solid #177189;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+nav button{font-weight:bold;text-align:left;padding:12px 16px;display:flex;align-items:center;gap:13px}
+nav button span{font-size:14px;font-weight:400}
+nav button b{line-height:1;font-size:25px}
+.narrow{display:none}
+.grid{display:grid;grid-template-columns:345px minmax(0,1fr);gap:12px;align-items:stretch}
+.panel{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:8px}
+.mode{display:flex;gap:5px;margin:13px 0 15px}
+.mode button{flex:1;padding:7px 4px;font-size:14px}
+.bodydim{color:var(--dim);font-size:13px;line-height:1.7}
+p+p{margin-top:9px}
+#desc{min-height:70px}
+.range-block{padding:15px 0 14px;border-top:1px solid var(--line);margin-top:14px}
+.range-label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:bold}
+input[type=range]{width:100%;margin:11px 0 4px}
+.wrap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#list{display:grid;gap:5px;margin-top:11px}
+.actor{display:flex;align-items:center;gap:12px;min-height:42px;background:#f4f7f5;border-radius:4px;padding:6px 12px;cursor:pointer}
+.actor:has(input:checked){background:var(--weak)}
+.actor:has(input:disabled){background:#f3f3ee;color:#6d7572;cursor:default}
+.actor b{font-size:16px;min-width:66px}
+.actor .ordinal{font-size:12px;color:var(--dim);}
+.actor .reply{margin-left:auto;font-size:13px}
+.actor input{width:19px;height:19px;margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:14px}
+.controls button{font-size:13px;padding:7px 12px;flex:auto}
+#demoBad{color:var(--rust);border-color:#e7baa5}
+.cardtop{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;justify-content:space-between}
+#open{font-weight:bold;color:var(--teal);font-size:14px;letter-spacing:.03em}
+#route{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 8px;align-items:center;font-size:14px;font-weight:bold}
+.route{border-radius:4px;border:1px solid var(--line);padding:4px 7px;background:#f5f8f6;white-space:nowrap}
+.route.read{background:#ffefd9;color:#803315;border-color:#ebc092}
+.route.pass{font-weight:400;border-style:dashed;text-decoration:line-through;color:var(--dim)}
+#why{font-size:13px;color:var(--dim);min-height:42px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:15px 17px;border-radius:5px;background:var(--strong);margin:12px 0 0;color:white}
+.stats small{display:block;color:#d3e8e4}
+.stats strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,3vw,31px);line-height:1.4}
+.stats .badNumber{color:#ffcd9c}
+table{border-collapse:collapse;width:100%;margin:16px 0 12px;font-size:14px;line-height:1.5}
+th,td{text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 8px}
+th:first-child,td:first-child{text-align:left;padding-left:1px}
+th{font-size:13px;color:var(--dim);font-weight:normal}
+.num{font-weight:bold;color:var(--ink)}
+.load{font-size:15px;text-align:center;white-space:nowrap}
+th.load{font-weight:bold;color:var(--teal);font-size:13px}
+.load em{display:inline-block;font-style:normal;width:26px;text-align:center}
+.load em.zero{color:#889995}
+.load em.change{background:var(--weak);border-radius:3px;font-weight:bold}
+.minus{color:var(--rust);font-weight:bold}
+.plus{color:var(--teal);font-weight:bold}
+.drop{background:var(--pale)}
+.drop .load em.change{background:#f3d9c2}
+.off{color:var(--dim);font-size:13px}
+#scan{border-left:3px solid var(--teal);background:var(--weak);padding:13px 15px;font-size:14px}
+#scan.unsafe{border-color:var(--rust);background:var(--pale)}
+#scan .big{font-weight:bold}
+#point{margin:16px 0 0;font-size:14px}
+.bottom{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:27px}
+.bottom p{margin-top:8px;font-size:14px;color:var(--dim)}
+footer{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px;padding:16px 0;color:var(--dim)}
+@media(max-width:940px){.grid{grid-template-columns:300px minmax(0,1fr)}.panel{padding:16px}.load em{width:22px}nav button{padding:10px;font-size:14px;gap:8px}nav button span{font-size:13px}}
+@media(max-width:805px){.grid{grid-template-columns:1fr}.bottom{grid-template-columns:1fr;gap:16px}nav{grid-template-columns:1fr 1fr}#list{grid-template-columns:1fr 1fr}#desc,#why{min-height:0}.actor{gap:8px}.navi{margin-bottom:22px}.controls button{min-height:44px}.actor{min-height:44px}}
+@media(max-width:490px){html{font-size:14px}main{width:calc(100% - 18px);margin:10px auto 18px}.panel{padding:13px}.actor{font-size:12px;padding:6px 9px;gap:6px}.actor input{width:16px;height:16px}.actor b{font-size:14px;min-width:0}.actor .reply{font-size:12px}nav button span{font-size:12px}nav button{gap:6px;padding:10px 8px}nav button b{font-size:19px}th,td{font-size:12px;padding:7px 3px}.load em{width:18px}.load{font-size:13px}.stats{padding:11px;gap:6px}.stats strong{font-size:20px}.stats small{font-size:11px}.navi{font-size:12px}header p{font-size:14px}.actor .ordinal{display:none}.off{font-size:12px}}
+@media(max-width:370px){.load em{width:15px}nav button{display:block}nav button b{display:block;margin-bottom:6px}.stats{padding:9px 7px}.actor b{font-size:13px}.actor{gap:4px;padding:7px 6px}td{padding:6px 2px}#list{gap:4px}.mode button{font-size:13px}.panel{padding:11px}#trace{letter-spacing:-.015em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="navi"><span>匹配与机制设计　 /　计算实验</span><a href="研究简报.html">阅读研究简报</a></div>
+<h1>一条建议，什么时候发？</h1>
+<p>每个人都能拒绝。换个顺序，看看哪一步会使大家合计拿到的席位变少。</p>
+</header>
+<nav id="cases" aria-label="切换人数与问题">
+<button data-n="5" aria-pressed="true"><b>5 人</b><span>分轮有用吗</span></button>
+<button data-n="6" aria-pressed="false"><b>6 人</b><span>换序也有极限</span></button>
+<button data-n="8" aria-pressed="false"><b>8 人</b><span>观察一次回复</span></button>
+<button data-n="10" aria-pressed="false"><b>10 人</b><span>观察两次回复</span></button>
+</nav>
+<div class="grid">
+<section class="panel">
+<h2 id="question">安排建议</h2>
+<div class="mode"><button id="safe" aria-pressed="true">按规则安排</button><button id="unsafe" aria-pressed="false">对照次序</button></div>
+<div id="desc" class="bodydim"></div>
+<div class="range-block">
+<label class="range-label" for="risk">需要备选席的概率 p <output id="percent" for="risk">50%</output></label>
+<input type="range" id="risk" min="5" max="95" step="5" value="50">
+<p class="bodydim">个人需求相互独立。这个概率与是否接受建议是两件事。</p>
+</div>
+<div class="wrap"><h2>谁接受建议</h2><span class="bodydim">取消勾选表示拒绝</span></div>
+<div id="list"></div>
+<div class="controls"><button id="all">全部接受</button><button id="demoBad">重现回落</button></div>
+</section>
+<section class="panel" id="readout">
+<div class="cardtop"><h2>本次发出顺序</h2><span id="open"></span></div>
+<div id="route"></div>
+<div id="why"></div>
+<div id="live" aria-live="polite" aria-atomic="true">
+<div class="stats">
+<div><small>初始期望席位</small><strong id="initial"></strong></div>
+<div><small>最终期望席位</small><strong id="final"></strong></div>
+<div><small>单步回落次数</small><strong id="falls"></strong></div>
+</div>
+<table aria-label="逐步登记人数和期望覆盖"><thead id="cols"></thead><tbody id="trace"></tbody></table>
+<div id="scan"></div>
+</div>
+<p id="point"></p>
+</section>
+</div>
+<section class="bottom panel">
+<div><h2>怎样核算一行</h2><p>每个项目只有一席，登记 k 人时被用到的概率为 1 − (1 − p)<sup>k</sup>。各项目相加就是期望覆盖。数值显示到小数点后最多五位。某人从 x 人处去 y 人处，只要移动前 x &gt; y，总覆盖就不会下降。</p></div>
+<div><h2>为何要检查所有回答</h2><p>单次试验只能说明一种回答。程序会在每个场景下重新走遍所有接受和拒绝组合，反馈方案逐条依据已读回复换序。检查的是展示的具体发出顺序，最少轮次与不存在别的顺序的证明见简报。</p></div>
+</section>
+<footer><a href="研究简报.html">研究简报</a><a href="证明与算法.html">完整证明</a><a href="literature/文献对照.html">文献对照</a><span>保护的是期望总覆盖。个人结果和实际兑现席位可能不同。</span></footer>
+</main>
+<script>
+"use strict";
+(() => {
+const $=id=>document.getElementById(id);
+const names='ABCDE';
+const cases={
+ 5:{loads:[3,2,0,0,0], moves:['AB','AC','BD','BE'],watch:[],safe:'先发 A → B，其余三人可在第二轮任意排序。这里展示其中一个次序。另有一名 A 的人固定留下。',alt:'把 A → C 放在 A → B 前面。先去空点可能消耗掉下一位出发时需要的人数优势。',note:'先去空点后，A 和 B 都有 2 人。再从 A 去 B，就会由均匀变得拥挤。把关键的一人放到第一轮即可避免。若不发 A → B，在 p = 50% 时其余三人全接受能达到 2.25 席。',bad:3},
+ 6:{loads:[4,2,0,0],moves:['AB','AB','BC','BD'],watch:[],safe:'在制定方案时，只给一人发 A → B 的建议。另一个人保留原位。即使所有人都能拒绝，逐步保护仍成立。',alt:'两名不同的人分别收到 A → B 的建议。若 B 的两人都拒绝，第二个接受 A → B 的人一定会使总覆盖回落。',note:'若四条建议必须发完，且 B 的两人都拒绝，就算读完所有回复也阻止不了这次回落。受保护方案在发出前就少选一条建议。',bad:3},
+ 8:{loads:[5,2,1,0],moves:['AB','AB','AC','BC','BD','CD'],watch:[3],safe:'先问 B → C。若接受，接下来依次问 B → D、C → D。若拒绝，就把后两人交换。最后三条建议不受影响。',alt:'无论 B → C 的人怎样回复，都坚持先问 B → D，再问 C → D。试着让 B → C 拒绝，其他人接受。',note:'只读一条回复就能照顾三人的先后。两条同名的 A → B 建议来自不同的人。全部接受时，四处刚好各 2 人。',bad:55},
+ 10:{loads:[4,3,2,1,0],moves:['AB','BC','CD','DE','AC','BD','CE'],watch:[1,3],safe:'先读 B → C 和 D → E。若 B → C 接受，就把 A → C、B → D 放在中间两人之前。若 D → E 接受，则提前 C → E。未被提前的建议排在最后。',alt:'固定让人数差为 1 的四条建议先发，再发其余三条。这个次序没有根据回复调整。',note:'十人阶梯例的最优覆盖需要给七人发建议。只看一次回复时，最好的分布也只有 3、2、2、2、1。',bad:19}
+};
+let n=5, safe=true, mask=15, prob=0.5;
+function order(bits,good) {
+ const yes=i=>!!(bits&(1<<i));
+ if(n===5)return good?[0,1,2,3]:[1,0,2,3];
+ if(n===6)return good?[0,2,3]:[0,1,2,3];
+ if(n===8)return good&&!yes(3)?[3,5,4,0,1,2]:[3,4,5,0,1,2];
+ if(!good)return [0,1,2,3,4,5,6];
+ const before=[],after=[];
+ (yes(1)?before:after).push(4,5);
+ (yes(3)?before:after).push(6);
+ return [1,3,...before,0,2,...after];
+}
+const num=x=>Math.abs(x)<1e-11?'0':(+x.toFixed(5)).toString();
+const fname=(m,i)=>m[i][0]+' → '+m[i][1];
+const score=loads=>loads.reduce((s,k)=>s+1-(1-prob)**k,0);
+function trace(bits,good){
+ const c=cases[n], seq=order(bits,good), d=c.loads.slice(), init=score(d);
+ let old=init, drops=0;
+ const rows=[{label:'初始',d:d.slice(),val:init,change:0,i:-1}];
+ for(const i of seq){
+  const [a,b]=[...c.moves[i]].map(x=>names.indexOf(x));
+  const act=!!(bits&(1<<i)),drop=act&&d[a]<=d[b];
+  if(act){d[a]--;d[b]++;}
+  if(drop)drops++;
+  const val=score(d);
+  rows.push({i,label:(i+1)+'  '+fname(c.moves,i),act,drop,d:d.slice(),val,change:val-old,ab:[a,b]});
+  old=val;
+ }
+ return {seq,rows,drops,init,end:old};
+}
+function answerControls(){
+ const c=cases[n];
+ $('list').innerHTML=c.moves.map((m,i)=>'<label class="actor"><input type="checkbox" id="p'+i+'" data-i="'+i+'"><span class="ordinal">'+(i+1)+'</span><b>'+fname(c.moves,i)+'</b><span class="reply"></span></label>').join('');
+}
+function render(){
+ const c=cases[n], t=trace(mask,safe), observed=safe?c.watch:[];
+ const active=new Set(t.seq);
+ for(const node of document.querySelectorAll('[data-n]'))node.setAttribute('aria-pressed',String(+node.dataset.n===n));
+ $('safe').setAttribute('aria-pressed',String(safe));
+ $('unsafe').setAttribute('aria-pressed',String(!safe));
+ $('safe').textContent=n===6?'先选三条':n===5?'分两轮':'根据回复排序';
+ $('unsafe').textContent=n===6?'四条都发':n===5?'对调前两人':'固定次序';
+ $('question').textContent=({5:'五人，四条建议',6:'六人，两条同方向建议',8:'八人，观察谁的回复',10:'十人，阶梯式分布'})[n];
+ $('percent').textContent=Math.round(prob*100)+'%';
+ $('desc').textContent=safe?c.safe:c.alt;
+ for(const [i] of c.moves.entries()){
+  const box=$('p'+i);
+  box.checked=active.has(i)&&!!(mask&(1<<i));
+  box.disabled=!active.has(i);
+  box.parentElement.querySelector('.reply').textContent=box.disabled?'未选':box.checked?'接受':'拒绝';
+ }
+ $('open').textContent='已发 '+t.seq.length+' 条　读取 '+observed.length+' 次';
+ $('route').innerHTML=t.seq.map(i=>'<span class="route'+(observed.includes(i)?' read':'')+((mask>>i)&1?'':' pass')+'">'+(i+1)+' '+c.moves[i][0]+'→'+c.moves[i][1]+(observed.includes(i)?' · 读':'')+'</span>').join('<span aria-hidden="true">›</span>');
+ let why=observed.length?'带“读”标记的回复决定次序。':'预先排好，无须读回复。';
+ if(n===8&&safe)why=(mask&8)?'B → C 已接受，C 多了一人，先让 B 的人去 D。':'B → C 已拒绝，C 只剩原来的一人，先让这位去 D。';
+ $('why').textContent=why+' 划线表示本人拒绝。';
+ $('initial').textContent=num(t.init);
+ $('final').textContent=num(t.end);
+ $('falls').textContent=t.drops;
+ $('falls').className=t.drops?'badNumber':'';
+ const loadCells=(arr,ab=[])=>arr.map((v,i)=>'<em class="'+(ab.includes(i)?'change':v===0?'zero':'')+'">'+v+'</em>').join('');
+ $('cols').innerHTML='<tr><th>建议</th><th class="load">'+loadCells([...names.slice(0,c.loads.length)])+'</th><th>期望</th><th>本步变化</th></tr>';
+ $('trace').innerHTML=t.rows.map(x=>{
+  const inactive=x.i!==-1&&!x.act;
+  const text=x.i===-1?'—':inactive?'拒绝':(x.change>1e-10?'+':'')+num(x.change);
+  return '<tr class="'+(x.drop?'drop':inactive?'off':'')+'"><td>'+x.label+'</td><td class="load">'+loadCells(x.d,x.act?x.ab:[])+'</td><td class="num">'+num(x.val)+'</td><td class="'+(x.drop?'minus':x.change>1e-10?'plus':'')+'">'+text+'</td></tr>';
+ }).join('');
+ let total=0,failed=0,below=0;
+ const activeMask=t.seq.reduce((a,j)=>a|(1<<j),0);
+ for(let q=0;q<(1<<c.moves.length);q++){
+  if(q&~activeMask)continue;
+  const v=trace(q,safe);
+  total++; if(v.drops)failed++;
+  if(v.end<v.init-1e-10)below++;
+ }
+ $('scan').className=failed?'unsafe':'';
+ $('scan').innerHTML='<span class="big">'+total+' 种回答中，'+(failed?failed+' 种出现单步回落':'每一步都安全')+'。</span> 终值低于初始值的有 '+below+' 种。';
+ $('point').textContent=c.note;
+}
+$('cases').addEventListener('click',ev=>{
+ const el=ev.target.closest('button[data-n]');if(!el)return;
+ n=+el.dataset.n; safe=true; mask=(1<<cases[n].moves.length)-1;
+ answerControls();render();
+});
+$('list').addEventListener('change',ev=>{
+ if(ev.target.type==='checkbox'){
+  const bit=1<<Number(ev.target.dataset.i);
+  mask=ev.target.checked?mask|bit:mask&~bit;
+  render();
+ }
+});
+$('risk').addEventListener('input',ev=>{prob=ev.target.valueAsNumber/100;render()});
+$('safe').addEventListener('click',()=>{safe=true;render()});
+$('unsafe').addEventListener('click',()=>{safe=false;render()});
+$('all').addEventListener('click',()=>{mask=(1<<cases[n].moves.length)-1;render()});
+$('demoBad').addEventListener('click',()=>{safe=false;mask=cases[n].bad;render()});
+answerControls();render();
+})();
+</script>
+</body></html>

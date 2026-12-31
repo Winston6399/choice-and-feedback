@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+type: software
+message: "使用本项目的模型、算法或交互示例时，请引用此仓库。"
+title: "谁先收到建议，最少要看几次回复？"
+authors:
+  - family-names: "Zhang"
+    given-names: "Shifan"
+date-released: "2026-12-29"
+repository-code: "https://github.com/Winston6399/choice-and-feedback"
+commit: "f4de8d2c8c59744eed209c52126bbd128f6e915a"
+url: "https://github.com/Winston6399/choice-and-feedback/tree/f4de8d2c8c59744eed209c52126bbd128f6e915a"
+keywords:
+  - "mechanism design"
+  - "scheduling"
+  - "adaptive feedback"
